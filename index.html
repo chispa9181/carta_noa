@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta de Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3b2e,#0a261e);--ink:#f4f7f2;--paper:#fffdf8;--wax:#b3122b;--waxd:#7d0b1d;--gold:#e9c46a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#1b5a46 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.trees{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:0;opacity:.55}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 16px 60px;text-align:center}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "DM Serif Display",serif;margin:0;text-wrap:balance}
+.sub{margin:0;opacity:.8;max-width:34ch}
+.env{position:relative;width:min(420px,88vw);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.env:disabled{cursor:default}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:6px}
+.body{position:absolute;inset:0;background:var(--paper);border-radius:6px;overflow:hidden}
+.body::before,.body::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:calc(min(420px,88vw)*.42) solid #f1ece2}
+.body::before{left:0;border-right:calc(min(420px,88vw)*.55) solid transparent}
+.body::after{right:0;border-left:calc(min(420px,88vw)*.55) solid transparent;border-bottom-color:#ebe5d9}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .8s ease;z-index:3}
+.flap svg{width:100%;height:100%;display:block}
+.seal{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8324b,var(--wax) 45%,var(--waxd));box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25);display:grid;place-items:center;z-index:4;transition:opacity .4s,transform .4s}
+.seal svg{width:34px;height:34px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;transform:scale(.6)}
+.lock{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:600;color:var(--gold)}
+.lock svg{width:18px;height:18px}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cell{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;min-width:72px}
+.cell b{display:block;font:400 clamp(28px,6vw,40px)/1 "DM Serif Display",serif;font-variant-numeric:tabular-nums}
+.cell span{font-size:13px;opacity:.75}
+.hint{font-size:14px;opacity:.75;margin:0}
+.letter-wrap{position:fixed;inset:0;z-index:5;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 16px;background:rgba(5,25,19,.55);backdrop-filter:blur(3px)}
+.letter-wrap.show{display:flex}
+.letter{position:relative;width:min(560px,100%);background:var(--paper) repeating-linear-gradient(transparent 0 33px,#e7eef3 33px 34px);background-position:0 60px;color:#20302a;border-radius:4px;padding:44px clamp(22px,6vw,48px) 48px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:translateY(40px);opacity:0;transition:transform .9s ease,opacity .9s ease;margin:auto}
+.letter-wrap.show .letter.in{transform:none;opacity:1}
+.letter::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--wax) 0 16px,#fff 16px 24px,#1b5a46 24px 40px,#fff 40px 48px);border-radius:4px 4px 0 0}
+.letter p{font:500 clamp(21px,4.4vw,25px)/34px Caveat,cursive;margin:0 0 34px;white-space:pre-line}
+.letter p:last-of-type{margin:0}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f1ece2;color:#20302a;font-size:22px;cursor:pointer}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.7);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.moon{position:fixed;top:7vh;right:8vw;width:clamp(54px,9vw,90px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe6,#f3e3a8 60%,#e0c97a);box-shadow:0 0 40px 10px rgba(255,240,180,.25);z-index:0;pointer-events:none}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 8%,transparent 9%),radial-gradient(circle at 40% 70%,rgba(0,0,0,.06) 6%,transparent 7%)}
+.lights{position:fixed;top:0;left:0;width:100%;height:90px;z-index:2;pointer-events:none}
+.bulb{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+.orn{position:fixed;top:0;z-index:2;pointer-events:none;transform-origin:top center;animation:swing 4s ease-in-out infinite}
+.orn.l{left:6vw}.orn.r{right:20vw;animation-delay:-2s}.orn.m{left:24vw;animation-delay:-1s}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:600px){.orn.m{display:none}.orn.r{right:6vw}.moon{display:none}}
+.holly{position:absolute;z-index:5;width:86px;height:70px;pointer-events:none}
+.env .holly{top:-26px;left:-24px;transform:rotate(-12deg)}
+.ribbon{position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:linear-gradient(90deg,#8e0d22,#c8203a 50%,#8e0d22);z-index:2;opacity:.9}
+.env.open .ribbon{opacity:0;transition:opacity .4s}
+.letter .holly{top:-30px;right:-22px;transform:rotate(18deg) scale(1.1)}
+.letter .doodle{display:block;margin:30px auto 0;width:120px;height:auto}
+.letter{outline:2px dashed rgba(201,162,39,.45);outline-offset:-12px}
+.gheart{display:block;width:64px;height:64px;margin:26px auto 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.spark{position:fixed;width:8px;height:8px;border-radius:2px;z-index:6;pointer-events:none;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.dist{width:min(420px,88vw);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 18px 16px;backdrop-filter:blur(2px)}
+.dist p{margin:0;font-size:14px;opacity:.8}
+.dist .km{font:400 clamp(40px,9vw,58px)/1 "DM Serif Display",serif;font-variant-numeric:tabular-nums;margin:4px 0 10px;color:#fff}
+.dist .km small{font-size:.45em;opacity:.8;margin-left:4px}
+.route{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.route .line{flex:1;position:relative;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 6px,transparent 6px 12px)}
+.route .line svg{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;animation:beat 1.8s ease-in-out infinite}
+.route .pin{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="sky" id="sky"></div>
+<div class="moon"></div>
+<svg class="lights" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
+<svg class="orn l" width="46" height="150" viewBox="0 0 46 150" aria-hidden="true"><line x1="23" y1="0" x2="23" y2="104" stroke="#e9c46a" stroke-width="1.5"/><rect x="17" y="100" width="12" height="9" rx="2" fill="#e9c46a"/><circle cx="23" cy="126" r="20" fill="#c8203a"/><circle cx="16" cy="119" r="6" fill="#fff" opacity=".45"/><path d="M5 126 Q23 136 41 126" stroke="#e9c46a" stroke-width="2.5" fill="none"/></svg>
+<svg class="orn m" width="40" height="110" viewBox="0 0 40 110" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="70" stroke="#e9c46a" stroke-width="1.5"/><rect x="15" y="66" width="10" height="8" rx="2" fill="#e9c46a"/><circle cx="20" cy="90" r="17" fill="#e9c46a"/><circle cx="14" cy="84" r="5" fill="#fff" opacity=".5"/><path d="M4 90 h32" stroke="#1b5a46" stroke-width="3"/></svg>
+<svg class="orn r" width="46" height="190" viewBox="0 0 46 190" aria-hidden="true"><line x1="23" y1="0" x2="23" y2="144" stroke="#e9c46a" stroke-width="1.5"/><rect x="17" y="140" width="12" height="9" rx="2" fill="#e9c46a"/><circle cx="23" cy="166" r="20" fill="#2a7a5f"/><circle cx="16" cy="159" r="6" fill="#fff" opacity=".45"/><path d="M8 158 l6 8 6-8 6 8 6-8 6 8" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></svg>
+<svg class="trees" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+  <defs><path id="pine" d="M0 0 L-30 50 H-14 L-40 95 H-18 L-50 140 H50 L18 95 H40 L14 50 H30 Z"/></defs>
+  <g fill="#072a20">
+    <use href="#pine" x="60" y="70"/><use href="#pine" x="170" y="40"/><use href="#pine" x="300" y="80"/>
+    <use href="#pine" x="430" y="55"/><use href="#pine" x="770" y="60"/><use href="#pine" x="900" y="35"/>
+    <use href="#pine" x="1030" y="75"/><use href="#pine" x="1140" y="50"/>
+  </g>
+  <rect y="185" width="1200" height="15" fill="#e9efe9" opacity=".25"/>
+</svg>
+
+<main id="app">
+  <h1 id="title">Una carta para ti</h1>
+  <p class="sub" id="sub">Está sellada hasta Nochebuena. Ni un minuto antes.</p>
+  <div class="dist" aria-live="polite">
+    <p>La distancia que hay entre tú y yo</p>
+    <div class="km"><span id="km">0,0</span><small>km</small></div>
+    <div class="route"><span class="pin"></span>Elche<span class="line"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#b5bbc1"/></svg></span>Alicante<span class="pin"></span></div>
+  </div>
+  <button class="env" id="env" disabled aria-label="Sobre cerrado">
+    <div class="body"></div>
+    <div class="ribbon"></div>
+    <svg class="holly" viewBox="0 0 86 70" aria-hidden="true"><path d="M40 38 C30 18 12 22 4 14 C10 26 6 34 14 40 C8 44 10 52 6 58 C18 50 30 54 40 38Z" fill="#1f6b4a"/><path d="M44 38 C56 20 72 26 82 16 C76 28 80 36 72 42 C78 46 76 54 80 60 C68 52 56 56 44 38Z" fill="#257a55"/><path d="M40 38 L12 28 M44 38 L74 30" stroke="#0f3b2e" stroke-width="1.2"/><circle cx="38" cy="42" r="7" fill="#c8102e"/><circle cx="48" cy="44" r="7" fill="#d4213d"/><circle cx="43" cy="34" r="7" fill="#b3122b"/><circle cx="36" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="46" cy="42" r="2" fill="#fff" opacity=".6"/></svg>
+    <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 0 H300 L150 120 Z" fill="#f7f2e8"/><path d="M0 0 L150 120 L300 0" fill="none" stroke="#e2dac9" stroke-width="2"/></svg></div>
+    <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#a7adb3" stroke="#e4e7ea" stroke-width="1"/></svg></div>
+  </button>
+  <div id="lockbox">
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Se abre el 24 de diciembre</span></div>
+    <div class="count" id="count" style="margin-top:14px"></div>
+  </div>
+  <p class="hint" id="hint" hidden>Toca el sobre para abrirlo</p>
+</main>
+
+<div class="letter-wrap" id="wrap" role="dialog" aria-modal="true" aria-label="Carta">
+  <article class="letter" id="letter"><svg class="holly" viewBox="0 0 86 70" aria-hidden="true"><path d="M40 38 C30 18 12 22 4 14 C10 26 6 34 14 40 C8 44 10 52 6 58 C18 50 30 54 40 38Z" fill="#1f6b4a"/><path d="M44 38 C56 20 72 26 82 16 C76 28 80 36 72 42 C78 46 76 54 80 60 C68 52 56 56 44 38Z" fill="#257a55"/><path d="M40 38 L12 28 M44 38 L74 30" stroke="#0f3b2e" stroke-width="1.2"/><circle cx="38" cy="42" r="7" fill="#c8102e"/><circle cx="48" cy="44" r="7" fill="#d4213d"/><circle cx="43" cy="34" r="7" fill="#b3122b"/><circle cx="36" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="46" cy="42" r="2" fill="#fff" opacity=".6"/></svg><button class="close" id="close" aria-label="Cerrar carta">×</button><div id="text"></div><svg class="gheart" viewBox="0 0 24 24" aria-label="Corazón gris"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="url(#gh)"/><defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ced3"/><stop offset="1" stop-color="#7d848b"/></linearGradient></defs></svg><svg class="doodle" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#1f6b4a" stroke-width="2" stroke-linecap="round"><path d="M60 6 L44 30 H52 L38 52 H82 L68 30 H76 Z"/><path d="M60 52 v6"/></g><path d="M60 0 l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#e9c46a"/><circle cx="54" cy="36" r="2.5" fill="#c8102e"/><circle cx="66" cy="44" r="2.5" fill="#e9c46a"/><circle cx="58" cy="24" r="2" fill="#c8102e"/><path d="M14 40 h20 M86 40 h20" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="2 4"/></svg></article>
+</div>
+
+<script>
+{
+const OPEN_AT = Date.UTC(2026, 11, 23, 23, 0, 0); // 24 dic 2026 00:00 hora de España
+
+// ===== AQUÍ VA LA CARTA (deja una línea en blanco entre párrafos) =====
+const MSG = `Hola Noa:
+
+Nada esto es una carta ya que no te la puedo dar en persona por la distancia a la que estamos y pues nada era para felicitarte navidad.
+También te quería decir que muchas gracias por todo por como me has tratado y por como me tratas por cuidarme como me cuidas por el interés que tienes en mi por todo en general he de decir que aun que tengas 011 yo antes me pensaba que todas erais unas inamduras y dije que nunca me volvería a hablar con una 011 pero tu me has echo cambiar de opinión, también me gusta mucho que pensamos igual aun que seas del hercules pero en todo lo demás pensamos prácticamente igual y aun me acuerdo como te abri que fue vaya temazo y te emepece a sacar tema de conversación y tu solo me vacilabas pero bueno que muchas gracias por todo de verdad que estoy muy contento de hablarme contigo la verdad y que me encanta que seas tu misma conmigo y nada que te quiero y es raro por que yo coger confianza con una persona me cuesta y contigo la he cogido muy rápido sinceramente pero bueno que te quiero y feliz navidad
+
+Jose`;
+// ===== FIN DE LA CARTA =====
+
+const $ = id => document.getElementById(id);
+const env = $('env'), count = $('count');
+let offset = 0, unlocked = false, timer;
+
+async function syncClock(){
+  try{
+    const ctrl = new AbortController(); setTimeout(()=>ctrl.abort(), 4000);
+    const t0 = Date.now();
+    const r = await fetch(location.href.split('#')[0], {method:'HEAD', cache:'no-store', signal:ctrl.signal});
+    const d = r.headers.get('date');
+    if(d){ const s = Date.parse(d); if(!isNaN(s)) offset = s + (Date.now()-t0)/2 - Date.now(); }
+  }catch(e){}
+}
+const now = () => Date.now() + offset;
+const pad = n => String(n).padStart(2,'0');
+
+function tick(){
+  const left = OPEN_AT - now();
+  if(left <= 0){ unlock(); return; }
+  const s = Math.floor(left/1000);
+  const parts = [[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']];
+  count.innerHTML = parts.map(([v,l])=>`<div class="cell"><b>${pad(v)}</b><span>${l}</span></div>`).join('');
+}
+function unlock(){
+  if(unlocked) return; unlocked = true; clearInterval(timer);
+  $('lockbox').hidden = true; $('hint').hidden = false;
+  $('title').textContent = '¡Feliz Nochebuena!';
+  $('sub').textContent = 'Ya puedes abrirla.';
+  env.disabled = false; env.setAttribute('aria-label','Abrir el sobre');
+}
+function openLetter(){
+  if(!unlocked || now() < OPEN_AT) return;
+  env.classList.add('open');
+  const box = $('text'); box.innerHTML = '';
+  for(const para of MSG.split('\n\n')){ const p=document.createElement('p'); p.textContent=para; box.appendChild(p); }
+  setTimeout(()=>{ $('wrap').classList.add('show'); requestAnimationFrame(()=>requestAnimationFrame(()=>$('letter').classList.add('in'))); $('close').focus(); }, 700);
+}
+function closeLetter(){
+  $('letter').classList.remove('in'); setTimeout(()=>$('wrap').classList.remove('show'),500);
+  env.classList.remove('open'); env.focus();
+}
+env.addEventListener('click', openLetter);
+$('close').addEventListener('click', closeLetter);
+$('wrap').addEventListener('click', e=>{ if(e.target.id==='wrap') closeLetter(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('wrap').classList.contains('show')) closeLetter(); });
+
+tick(); timer = setInterval(tick, 1000);
+syncClock().then(tick);
+
+const cv = $('snow'), cx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flakes = [], W = 0, H = 0;
+function size(){
+  W = cv.width = innerWidth*devicePixelRatio; H = cv.height = innerHeight*devicePixelRatio;
+  flakes = Array.from({length: Math.min(140, Math.floor(innerWidth/7))}, ()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*devicePixelRatio,v:Math.random()*.6+.3,d:Math.random()*Math.PI*2}));
+  if(reduce) draw();
+}
+function draw(){
+  cx.clearRect(0,0,W,H); cx.fillStyle='rgba(255,255,255,.85)';
+  for(const f of flakes){
+    if(!reduce){ f.y += f.v*devicePixelRatio; f.d += .01; f.x += Math.sin(f.d)*.4; if(f.y>H){f.y=-5;f.x=Math.random()*W} }
+    cx.beginPath(); cx.arc(f.x,f.y,f.r,0,Math.PI*2); cx.fill();
+  }
+  if(!reduce) requestAnimationFrame(draw);
+}
+addEventListener('resize', size); size(); if(!reduce) draw();
+}
+
+// Estrellas, luces y destellos
+{
+  const sky = document.getElementById('sky');
+  for(let i=0;i<60;i++){ const s=document.createElement('span'); s.className='star'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*55+'%'; s.style.animationDelay=(-Math.random()*3)+'s'; s.style.transform='scale('+(Math.random()*.9+.4)+')'; sky.appendChild(s); }
+  const cols=['#ff4d5e','#ffd166','#4fd18b','#5bc0ff','#ff9f43'];
+  let g='<path d="M0 10 Q150 70 300 20 T600 20 T900 20 T1200 10" fill="none" stroke="#173d30" stroke-width="3"/>';
+  for(let i=0;i<=24;i++){ const x=i*50, t=(x%300)/300, y=x<300?10+ (1-Math.abs(2*t-1))*48 : 20+(1-Math.abs(2*t-1))*42;
+    g+=`<g transform="translate(${x} ${y})"><rect x="-3" y="-2" width="6" height="6" fill="#2b2b2b"/><ellipse class="bulb" cx="0" cy="12" rx="6" ry="9" fill="${cols[i%5]}" style="animation-delay:${(i%5)*.3}s;filter:drop-shadow(0 0 6px ${cols[i%5]})"/></g>`; }
+  document.getElementById('lights').innerHTML=g;
+  document.getElementById('env').addEventListener('click',()=>{
+    if(document.getElementById('env').disabled) return;
+    const r=document.getElementById('env').getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    for(let i=0;i<40;i++){ const p=document.createElement('i'); p.className='spark'; p.style.left=cx+'px'; p.style.top=cy+'px'; p.style.background=cols[i%5]; const a=Math.random()*Math.PI*2, d=120+Math.random()*180; p.style.setProperty('--x',Math.cos(a)*d+'px'); p.style.setProperty('--y',Math.sin(a)*d+'px'); document.body.appendChild(p); setTimeout(()=>p.remove(),1500); }
+  });
+}
+
+// Contador de distancia
+{
+  const KM = 35.1, el = document.getElementById('km'), t0 = performance.now(), dur = 2200;
+  const fmt = v => v.toFixed(1).replace('.', ',');
+  const step = t => { const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = fmt(KM*e); if(p<1) requestAnimationFrame(step); };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = fmt(KM); else requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
